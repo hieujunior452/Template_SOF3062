@@ -8,6 +8,7 @@ public class TemplateSof3062Application {
 
     public static void main(String[] args) {
         SpringApplication.run(TemplateSof3062Application.class, args);
+        System.out.println("running...");
     }
 
 }
