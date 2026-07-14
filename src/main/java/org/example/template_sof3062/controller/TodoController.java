@@ -3,10 +3,7 @@ package org.example.template_sof3062.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.template_sof3062.entity.Todo;
 import org.example.template_sof3062.service.TodoService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,4 +24,16 @@ public class TodoController {
         return todoService.findById(id);
     }
 
+    @PostMapping
+    public Todo addTodo(@RequestBody Todo todo) {
+        return todoService.add(todo);
+    }
+    @PutMapping("/{id}")
+    public Todo updateTodo(@RequestBody Todo todo, @PathVariable long id) {
+        return todoService.update(todo, id);
+    }
+    @DeleteMapping("/{id}")
+    public void deleteTodo(@PathVariable long id) {
+         todoService.delete(id);
+    }
 }
