@@ -31,18 +31,19 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public Todo update(Todo todo, Long id) {
-        return todoRepository
-                .findById(id)
-                .map(existing -> {
-                    if (todo.getTitle() != null)
-                        existing.setTitle(todo.getTitle());
-                    if (todo.getDescription() != null)
-                        existing.setDescription(todo.getDescription());
-                    existing.setCompleted(todo.isCompleted());
+        Todo existing = todoRepository.findById(id).orElse(null);
 
-                    return todoRepository.save(existing);
-                })
-                .orElse(null);
+        if (existing == null) return null;
+
+        if (todo.getTitle() != null)
+            existing.setTitle(todo.getTitle());
+
+        if (todo.getDescription() != null)
+            existing.setDescription(todo.getDescription());
+
+        existing.setCompleted(todo.isCompleted());
+
+        return todoRepository.save(existing);
     }
 
     @Override
