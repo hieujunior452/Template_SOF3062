@@ -9,5 +9,5 @@ public interface TodoService {
     Todo findById(Long id);
     Todo add(Todo todo);
     Todo update(Todo todo, Long id);
-    void delete(Long id);
+    Todo delete(Long id);
 }

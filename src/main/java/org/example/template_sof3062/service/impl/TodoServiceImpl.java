@@ -2,6 +2,7 @@ package org.example.template_sof3062.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.example.template_sof3062.entity.Todo;
+import org.example.template_sof3062.exception.CustomResourceNotFoundException;
 import org.example.template_sof3062.repository.TodoRepository;
 import org.example.template_sof3062.service.TodoService;
 import org.springframework.stereotype.Service;
@@ -21,7 +22,7 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public Todo findById(Long id) {
-        return todoRepository.findById(id).orElse(null);
+        return todoRepository.findById(id).orElseThrow(() -> new CustomResourceNotFoundException("Todo not found fot thí id: " + id));
     }
 
     @Override
@@ -31,7 +32,7 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public Todo update(Todo todo, Long id) {
-        Todo existing = todoRepository.findById(id).orElse(null);
+        Todo existing = todoRepository.findById(id).orElseThrow(() -> new CustomResourceNotFoundException("Todo not found"));
 
         if (existing == null) return null;
 
@@ -47,12 +48,13 @@ public class TodoServiceImpl implements TodoService {
     }
 
     @Override
-    public void delete(Long id) {
+    public Todo delete(Long id) {
         Todo deletedTodo = findById(id);
 
         if (deletedTodo != null) {
 
             todoRepository.deleteById(id);
         }
+        return deletedTodo;
     }
 }
