@@ -1,4 +1,4 @@
-package org.example.template_sof3062.service.impl;
+package org.example.template_sof3062.service;
 
 import org.example.template_sof3062.entity.Product;
 

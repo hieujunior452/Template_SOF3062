@@ -3,9 +3,8 @@ package org.example.template_sof3062.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.template_sof3062.entity.Product;
-import org.example.template_sof3062.service.impl.ProductSevice;
+import org.example.template_sof3062.service.ProductSevice;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

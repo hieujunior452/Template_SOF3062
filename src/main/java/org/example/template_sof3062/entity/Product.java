@@ -1,6 +1,7 @@
 package org.example.template_sof3062.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Entity
@@ -11,6 +12,7 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Size(min = 5, message = "Product name must be at least 5 characters long")
     private String name;
 
     private Double price;

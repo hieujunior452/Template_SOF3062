@@ -4,13 +4,14 @@ import lombok.RequiredArgsConstructor;
 import org.example.template_sof3062.entity.Product;
 import org.example.template_sof3062.exception.CustomResourceNotFoundException;
 import org.example.template_sof3062.repository.ProductRepository;
+import org.example.template_sof3062.service.ProductSevice;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class ProductServiceImpl implements ProductSevice{
+public class ProductServiceImpl implements ProductSevice {
 
     private final ProductRepository productRepository;
 
@@ -21,7 +22,7 @@ public class ProductServiceImpl implements ProductSevice{
 
     @Override
     public Product findById(Long id) {
-        return productRepository.findById(id).orElseThrow(() -> new CustomResourceNotFoundException("Product not found"));
+        return productRepository.findById(id).orElseThrow(() -> new CustomResourceNotFoundException("Product not found id: " + id));
     }
 
     @Override
